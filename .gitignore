@@ -1,0 +1,90 @@
+# =============================================================================
+# nba-live-prob .gitignore
+# =============================================================================
+
+# --- Virtual environments ----------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python cache and build artifacts ----------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Environment variables and secrets ---------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Data: keep the folder layout (.gitkeep), ignore the contents ------------
+# Re-including directories (the "!data/**/" line) is required before files
+# inside them can be re-included.
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# --- SQLite databases and sidecar files (anywhere) ---------------------------
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Generated tabular files (anywhere) --------------------------------------
+# To commit a small hand-made fixture, add an explicit exception, e.g.
+#   !tests/fixtures/*.csv
+*.csv
+*.parquet
+*.feather
+
+# --- Logs --------------------------------------------------------------------
+logs/**
+!logs/.gitkeep
+*.log
+
+# --- Saved models ------------------------------------------------------------
+saved_models/**
+!saved_models/.gitkeep
+*.pkl
+*.pickle
+*.joblib
+
+# --- Generated results -------------------------------------------------------
+results/**
+!results/**/
+!results/**/.gitkeep
+
+# --- Jupyter -----------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Testing and coverage ----------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# --- Linters and type checkers -----------------------------------------------
+.ruff_cache/
+.mypy_cache/
+
+# --- Temporary and OS files --------------------------------------------------
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini

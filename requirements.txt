@@ -1,0 +1,13 @@
+﻿# Runtime dependencies for nba-live-prob.
+# Lower bounds are the versions this skeleton was installed and checked with.
+# For an exact snapshot of a working environment:
+#     python -m pip freeze > requirements-lock.txt
+# Future dependencies (not installed yet) are listed in README.md.
+nba_api>=1.12.0
+numpy>=2.5
+pandas>=3.1
+scipy>=1.18
+requests>=2.34
+tqdm>=4.70
+pyarrow>=26.0
+python-dotenv>=1.2

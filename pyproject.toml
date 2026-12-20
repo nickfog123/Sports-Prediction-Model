@@ -1,0 +1,75 @@
+[project]
+name = "nba-live-prob"
+version = "0.1.0"
+description = "Real-time NBA player performance forecasting with Bayesian models and Monte Carlo simulation."
+readme = "README.md"
+requires-python = ">=3.11"
+# Dependencies are managed in requirements.txt / requirements-dev.txt.
+# The project is run from the repository root and is not installed as a package.
+
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+# Lets tests import ``src`` without installing the project.
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+# tests/conftest.py blocks sockets in every test that lacks the "network" marker.
+#   Offline tests only:   pytest -m "not network"
+#   Real-API tests only:  pytest -m network
+markers = [
+    "network: test contacts a real NBA API",
+    "slow: test takes more than a few seconds",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_also = [
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff (linter and formatter)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["data", "results", "saved_models", "logs"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes (unused imports, undefined names)
+    "I",    # import sorting
+    "B",    # bugbear (likely bugs)
+    "UP",   # pyupgrade (modern syntax for the target version)
+    "N",    # pep8 naming
+    "SIM",  # simplifications
+    "NPY",  # NumPy-specific rules (e.g. legacy np.random calls)
+    "D",    # docstrings (NumPy convention below)
+]
+ignore = [
+    "D105", # magic-method docstrings
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"notebooks/**" = ["D", "E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.format]
+docstring-code-format = true
